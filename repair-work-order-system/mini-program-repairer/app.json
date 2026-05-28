@@ -1,0 +1,54 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/order-detail/index",
+    "pages/repair/index",
+    "pages/statistics/index",
+    "pages/history/index",
+    "pages/notifications/index",
+    "pages/settings/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+  "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "维修工单系统",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "待办工单",
+        "iconPath": "images/todo.png",
+     "selectedIconPath": "images/todo-active.png"
+      },
+      {
+        "pagePath": "pages/statistics/index",
+      "text": "统计",
+        "iconPath": "images/stats.png",
+        "selectedIconPath": "images/stats-active.png"
+      },
+      {
+        "pagePath": "pages/notifications/index",
+        "text": "通知",
+        "iconPath": "images/notify.png",
+        "selectedIconPath": "images/notify-active.png"
+      },
+      {
+        "pagePath": "pages/settings/index",
+        "text": "我的",
+        "iconPath": "images/profile.png",
+        "selectedIconPath": "images/profile-active.png"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "获取您的位置信息用于工单定位"
+    },
+    "scope.writePhotosToPhotosAlbum": {
+    "desc": "保存图片到相册"
+    }
+  }
+}

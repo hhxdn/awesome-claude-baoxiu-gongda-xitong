@@ -1,0 +1,56 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/report/index",
+    "pages/my-orders/index",
+    "pages/order-detail/index",
+    "pages/acceptance/index",
+    "pages/evaluation/index",
+    "pages/notifications/index",
+    "pages/profile/index",
+    "pages/settings/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "报修工单系统",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/home.png",
+      "selectedIconPath": "images/home-active.png"
+      },
+      {
+        "pagePath": "pages/report/index",
+     "text": "报修",
+        "iconPath": "images/report.png",
+        "selectedIconPath": "images/report-active.png"
+      },
+      {
+        "pagePath": "pages/my-orders/index",
+        "text": "我的工单",
+        "iconPath": "images/orders.png",
+        "selectedIconPath": "images/orders-active.png"
+      },
+    {
+        "pagePath": "pages/profile/index",
+        "text": "我的",
+        "iconPath": "images/profile.png",
+        "selectedIconPath": "images/profile-active.png"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "获取您的位置信息用于报修定位"
+    },
+    "scope.writePhotosToPhotosAlbum": {
+      "desc": "保存图片到相册"
+    }
+  }
+}

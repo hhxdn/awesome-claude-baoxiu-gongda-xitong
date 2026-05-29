@@ -1,0 +1,13 @@
+<view class="container">
+  <view wx:if="{{orders.length === 0}}" class="empty">暂无历史工单</view>
+  <view wx:for="{{orders}}" wx:key="id" class="card order-item" bindtap="goDetail" data-id="{{item.id}}">
+    <view class="order-header">
+      <text class="order-no">{{item.workOrderNo}}</text>
+      <text class="status-tag status-completed" wx:if="{{item.status === 'completed'}}">已完成</text>
+    </view>
+    <view class="order-desc">{{item.description}}</view>
+    <view class="order-footer">
+      <text class="order-time">{{item.completionTime || item.createdAt}}</text>
+    </view>
+  </view>
+</view>

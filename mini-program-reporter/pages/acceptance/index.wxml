@@ -1,0 +1,31 @@
+<view class="container">
+  <view class="card">
+    <view class="card-title">工单验收</view>
+    <view class="detail-row"><text class="label">工单号</text><text class="value">{{workOrderNo}}</text></view>
+    <view class="detail-row"><text class="label">描述</text><text class="value">{{description}}</text></view>
+
+    <view class="form-item">
+      <view class="form-label">验收结果</view>
+      <radio-group bindchange="onResultChange">
+        <label class="radio-item">
+          <radio value="accept" checked="{{result === 'accept'}}"/>通过验收
+        </label>
+        <label class="radio-item">
+          <radio value="reject" checked="{{result === 'reject'}}"/>不通过
+        </label>
+      </radio-group>
+    </view>
+
+    <view class="form-item" wx:if="{{result === 'reject'}}">
+      <view class="form-label">不通过原因</view>
+      <textarea placeholder="请说明不通过原因" value="{{reason}}" bindinput="onReasonInput" maxlength="200" auto-height />
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">备注</view>
+      <textarea placeholder="验收备注（选填）" value="{{note}}" bindinput="onNoteInput" maxlength="200" auto-height />
+    </view>
+
+    <button class="btn-primary" bindtap="handleSubmit">提交验收</button>
+  </view>
+</view>

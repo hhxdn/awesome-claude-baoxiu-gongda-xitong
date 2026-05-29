@@ -1,0 +1,30 @@
+<view class="container">
+  <view class="header-card card">
+    <view class="greeting">你好，{{userInfo.realName || '维修人员'}}</view>
+    <view class="today-stats">
+      <view class="stat-item"><text class="stat-num">{{pendingCount}}</text><text class="stat-label">待处理</text></view>
+      <view class="stat-item"><text class="stat-num">{{inProgressCount}}</text><text class="stat-label">维修中</text></view>
+      <view class="stat-item"><text class="stat-num">{{completedCount}}</text><text class="stat-label">已完成</text></view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">待办工单</view>
+    <view wx:if="{{orders.length === 0}}" class="empty">暂无待办工单</view>
+    <view wx:for="{{orders}}" wx:key="id" class="order-item" bindtap="goDetail" data-id="{{item.id}}">
+      <view class="order-header">
+        <text class="order-no">{{item.workOrderNo}}</text>
+        <text class="status-tag status-{{item.status}}">{{statusLabel(item.status)}}</text>
+      </view>
+      <view class="order-desc">{{item.description}}</view>
+      <view class="order-footer">
+        <text class="order-time">{{item.createdAt}}</text>
+        <text class="order-priority" wx:if="{{item.priority >= 3}}">紧急</text>
+      </view>
+      <view class="order-actions" wx:if="{{item.status === 'dispatched'}}">
+        <button class="btn-accept" size="mini" bindtap="handleAccept" data-id="{{item.id}}" catchtap="handleAccept">接单</button>
+        <button class="btn-reject" size="mini" bindtap="handleReject" data-id="{{item.id}}" catchtap="handleReject">拒单</button>
+      </view>
+    </view>
+  </view>
+</view>

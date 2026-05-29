@@ -1,0 +1,18 @@
+<view class="container">
+  <view class="profile-header card">
+    <view class="avatar">🔧</view>
+    <view class="user-name">{{userInfo.realName || '维修人员'}}</view>
+  </view>
+
+  <view class="card">
+    <view class="menu-item">
+      <text>接单状态</text>
+      <switch checked="{{available}}" bindchange="toggleAvailability" />
+    </view>
+    <view class="menu-item">
+      <text>当前状态: {{available ? '可接单' : '休息中'}}</text>
+    </view>
+  </view>
+
+  <button class="logout-btn" bindtap="handleLogout">退出登录</button>
+</view>

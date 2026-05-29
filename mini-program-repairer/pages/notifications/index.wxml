@@ -1,0 +1,11 @@
+<view class="container">
+  <view wx:if="{{list.length === 0}}" class="empty">暂无通知</view>
+  <view wx:for="{{list}}" wx:key="id" class="card notify-item {{item.status === 'unread' ? 'unread' : ''}}">
+    <view class="notify-header">
+      <text class="notify-title">{{item.title}}</text>
+      <text wx:if="{{item.status === 'unread'}}" class="unread-dot"></text>
+    </view>
+    <view class="notify-content">{{item.content}}</view>
+    <view class="notify-time">{{item.createdAt}}</view>
+  </view>
+</view>

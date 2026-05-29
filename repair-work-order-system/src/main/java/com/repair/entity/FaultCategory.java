@@ -1,13 +1,12 @@
 package com.repair.entity;
 
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Data
 @Builder
@@ -17,7 +16,7 @@ import java.time.LocalDateTime;
 public class FaultCategory {
     @TableId(type = IdType.AUTO)
     private Long id;
-  private String name;
+    private String name;
     private Long parentId;
     private String description;
     private Integer sortOrder;
@@ -25,4 +24,7 @@ public class FaultCategory {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     private Integer deleted;
+
+    @TableField(exist = false)
+    private List<FaultCategory> children;
 }

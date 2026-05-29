@@ -1,0 +1,40 @@
+<view class="container">
+  <view class="card">
+    <view class="detail-header">
+      <text class="detail-no">{{detail.workOrderNo}}</text>
+      <text class="status-tag status-{{detail.status}}">{{statusLabel(detail.status)}}</text>
+    </view>
+
+    <view class="detail-section">
+      <view class="detail-row"><text class="label">区域</text><text class="value">{{detail.areaName}}</text></view>
+      <view class="detail-row"><text class="label">分类</text><text class="value">{{detail.categoryName}}</text></view>
+      <view class="detail-row"><text class="label">优先级</text><text class="value">{{detail.priority >= 3 ? '紧急' : detail.priority >= 2 ? '一般' : '普通'}}</text></view>
+      <view class="detail-row"><text class="label">报修人</text><text class="value">{{detail.reporterName}}</text></view>
+    </view>
+
+    <view class="detail-section">
+      <view class="label">问题描述</view>
+      <view class="desc-text">{{detail.description}}</view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-bar">
+      <button wx:if="{{detail.status === 'accepted'}}" class="btn-primary" bindtap="startRepair">开始维修</button>
+      <button wx:if="{{detail.status === 'in_progress'}}" class="btn-primary" bindtap="goRepair">更新进度</button>
+      <button wx:if="{{detail.status === 'in_progress'}}" class="btn-complete" bindtap="completeRepair">完成维修</button>
+      <button wx:if="{{detail.status === 'in_progress'}}" class="btn-support" bindtap="requestSupport">请求支援</button>
+    </view>
+  </view>
+
+  <!-- 历史 -->
+  <view class="card">
+    <view class="card-title">处理记录</view>
+    <view wx:for="{{history}}" wx:key="id" class="timeline-item">
+      <view class="timeline-dot {{index === 0 ? 'active' : ''}}"></view>
+      <view class="timeline-content">
+        <view class="timeline-title">{{statusLabel(item.newStatus)}}</view>
+        <view class="timeline-time">{{item.createdAt}}</view>
+      </view>
+    </view>
+  </view>
+</view>

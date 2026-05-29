@@ -1,0 +1,28 @@
+.filter-bar {
+  display: flex;
+  background: #fff;
+  padding: 10rpx 0;
+  margin-bottom: 20rpx;
+  border-radius: 16rpx;
+  overflow-x: auto;
+}
+.filter-item {
+  flex-shrink: 0;
+  padding: 12rpx 24rpx;
+  font-size: 26rpx;
+  color: #666;
+  white-space: nowrap;
+}
+.filter-item.active {
+  color: #409eff;
+  font-weight: bold;
+}
+
+.order-list { height: calc(100vh - 200rpx); }
+.order-card { padding: 24rpx; }
+.order-header { display: flex; justify-content: space-between; align-items: center; }
+.order-no { font-size: 28rpx; color: #333; font-weight: bold; }
+.order-desc { font-size: 26rpx; color: #666; margin-top: 8rpx; }
+.order-footer { display: flex; justify-content: space-between; margin-top: 12rpx; }
+.order-time { font-size: 24rpx; color: #999; }
+.order-arrow { color: #ccc; }

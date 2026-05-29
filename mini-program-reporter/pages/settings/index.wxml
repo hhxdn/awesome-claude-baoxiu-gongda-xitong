@@ -1,0 +1,25 @@
+<view class="container">
+  <view class="card">
+    <view class="menu-item">
+      <text>接收新工单通知</text>
+      <switch checked="{{prefs.newWorkOrderNotify}}" bindchange="toggleSwitch" data-key="newWorkOrderNotify" />
+    </view>
+    <view class="menu-item">
+      <text>接收状态变更通知</text>
+      <switch checked="{{prefs.statusChangeNotify}}" bindchange="toggleSwitch" data-key="statusChangeNotify" />
+    </view>
+  </view>
+
+  <view class="card" style="margin-top:20rpx">
+    <view class="menu-item">
+      <text>免打扰模式</text>
+      <switch checked="{{prefs.quietHoursEnabled}}" bindchange="toggleSwitch" data-key="quietHoursEnabled" />
+    </view>
+    <view class="menu-item" wx:if="{{prefs.quietHoursEnabled}}">
+      <text>免打扰时段</text>
+      <text class="value">{{prefs.quietHoursStart}} - {{prefs.quietHoursEnd}}</text>
+    </view>
+  </view>
+
+  <button class="logout-btn" bindtap="handleLogout">退出登录</button>
+</view>

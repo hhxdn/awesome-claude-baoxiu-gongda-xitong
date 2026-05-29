@@ -1,0 +1,47 @@
+<view class="container">
+  <view class="card">
+    <view class="card-title">服务评价</view>
+    <view class="detail-row"><text class="label">工单号</text><text class="value">{{workOrderNo}}</text></view>
+
+    <view class="form-item">
+      <view class="form-label">综合评分</view>
+      <view class="star-area">
+        <text wx:for="{{5}}" wx:key="index" class="star {{index < rating ? 'active' : ''}}" bindtap="setRating" data-rating="{{index + 1}}">{{index < rating ? '★' : '☆'}}</text>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">时效评分</view>
+      <view class="star-area">
+        <text wx:for="{{5}}" wx:key="index" class="star {{index < timelinessRating ? 'active' : ''}}" bindtap="setTimeliness" data-rating="{{index + 1}}">{{index < timelinessRating ? '★' : '☆'}}</text>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">质量评分</view>
+      <view class="star-area">
+        <text wx:for="{{5}}" wx:key="index" class="star {{index < qualityRating ? 'active' : ''}}" bindtap="setQuality" data-rating="{{index + 1}}">{{index < qualityRating ? '★' : '☆'}}</text>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">态度评分</view>
+      <view class="star-area">
+        <text wx:for="{{5}}" wx:key="index" class="star {{index < attitudeRating ? 'active' : ''}}" bindtap="setAttitude" data-rating="{{index + 1}}">{{index < attitudeRating ? '★' : '☆'}}</text>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">评价内容</view>
+      <textarea placeholder="请输入评价内容（选填）" value="{{comment}}" bindinput="onCommentInput" maxlength="200" auto-height />
+    </view>
+
+    <view class="form-item">
+      <label>
+        <checkbox checked="{{anonymous}}" bindtap="toggleAnonymous" />匿名评价
+      </label>
+    </view>
+
+    <button class="btn-primary" bindtap="handleSubmit">提交评价</button>
+  </view>
+</view>

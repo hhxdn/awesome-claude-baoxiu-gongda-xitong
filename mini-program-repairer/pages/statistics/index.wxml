@@ -1,0 +1,12 @@
+<view class="container">
+  <view class="card">
+    <view class="card-title">我的统计</view>
+    <view class="stats-grid">
+      <view class="stat-card"><text class="stat-val">{{stats.totalAssigned || 0}}</text><text class="stat-lbl">分配总数</text></view>
+      <view class="stat-card"><text class="stat-val">{{stats.completed || 0}}</text><text class="stat-lbl">已完成</text></view>
+      <view class="stat-card"><text class="stat-val">{{stats.inProgress || 0}}</text><text class="stat-lbl">进行中</text></view>
+      <view class="stat-card"><text class="stat-val">{{stats.completionRate || 0}}%</text><text class="stat-lbl">完成率</text></view>
+      <view class="stat-card"><text class="stat-val">{{stats.averageRepairTime || 0}}</text><text class="stat-lbl">平均耗时(分)</text></view>
+    </view>
+  </view>
+</view>

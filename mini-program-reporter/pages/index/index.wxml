@@ -1,0 +1,30 @@
+<view class="container">
+  <view class="header">
+    <view class="welcome">欢迎使用报修系统</view>
+    <view class="subtitle">快速报修，及时处理</view>
+  </view>
+
+  <view class="quick-actions">
+    <view class="action-btn" bindtap="goReport">
+      <view class="action-icon">+</view>
+      <view class="action-text">我要报修</view>
+    </view>
+    <view class="action-btn" bindtap="goMyOrders">
+      <view class="action-icon">📋</view>
+      <view class="action-text">我的工单</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">最近工单</view>
+    <view wx:if="{{recentOrders.length === 0}}" class="empty">暂无工单</view>
+    <view wx:for="{{recentOrders}}" wx:key="id" class="order-item" bindtap="goDetail" data-id="{{item.id}}">
+      <view class="order-header">
+        <text class="order-no">{{item.workOrderNo}}</text>
+        <text class="status-tag status-{{item.status}}">{{statusLabel(item.status)}}</text>
+      </view>
+      <view class="order-desc">{{item.description}}</view>
+      <view class="order-time">{{item.createdAt}}</view>
+    </view>
+  </view>
+</view>

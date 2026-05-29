@@ -1,0 +1,51 @@
+<view class="container">
+  <view class="card">
+    <view class="detail-header">
+      <text class="detail-no">{{detail.workOrderNo}}</text>
+      <text class="status-tag status-{{detail.status}}">{{statusLabel(detail.status)}}</text>
+    </view>
+
+    <view class="detail-section">
+      <view class="detail-row"><text class="label">报修区域</text><text class="value">{{detail.areaName}}</text></view>
+      <view class="detail-row"><text class="label">故障分类</text><text class="value">{{detail.categoryName}}</text></view>
+      <view class="detail-row"><text class="label">优先级</text><text class="value">{{detail.priority >= 3 ? '紧急' : detail.priority >= 2 ? '一般' : '普通'}}</text></view>
+      <view class="detail-row"><text class="label">维修人员</text><text class="value">{{detail.assignedUserName || '待分配'}}</text></view>
+      <view class="detail-row"><text class="label">创建时间</text><text class="value">{{detail.createdAt}}</text></view>
+    </view>
+
+    <view class="detail-section">
+      <view class="label">问题描述</view>
+      <view class="desc-text">{{detail.description}}</view>
+    </view>
+
+    <!-- 附件图片 -->
+    <view class="detail-section" wx:if="{{detail.attachmentUrls && detail.attachmentUrls.length > 0}}">
+      <view class="label">现场照片</view>
+      <view class="image-grid">
+        <image wx:for="{{detail.attachmentUrls}}" wx:key="index" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-url="{{item}}" />
+      </view>
+    </view>
+
+    <!-- 验收操作 -->
+    <view wx:if="{{detail.status === 'pending_acceptance'}}" class="action-bar">
+      <button class="btn-accept" bindtap="goAccept">验收</button>
+    </view>
+
+    <!-- 评价操作 -->
+    <view wx:if="{{detail.status === 'completed' && !detail.hasEvaluation}}" class="action-bar">
+      <button class="btn-evaluate" bindtap="goEvaluate">去评价</button>
+    </view>
+  </view>
+
+  <!-- 状态时间线 -->
+  <view class="card">
+    <view class="card-title">处理进度</view>
+    <view wx:for="{{history}}" wx:key="id" class="timeline-item">
+      <view class="timeline-dot {{index === 0 ? 'active' : ''}}"></view>
+      <view class="timeline-content">
+        <view class="timeline-title">{{statusLabel(item.newStatus)}}</view>
+        <view class="timeline-time">{{item.createdAt}}</view>
+      </view>
+    </view>
+  </view>
+</view>

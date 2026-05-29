@@ -1,0 +1,49 @@
+<view class="container">
+  <view class="card">
+    <view class="card-title">提交报修</view>
+
+    <view class="form-item">
+      <view class="form-label">报修区域</view>
+      <picker mode="multiSelector" range="{{areaColumns}}" value="{{areaIndex}}" bindchange="onAreaChange" bindcolumnchange="onAreaColumnChange">
+        <view class="picker-value">{{selectedAreaText || '请选择区域'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">故障分类</view>
+      <picker mode="multiSelector" range="{{categoryColumns}}" value="{{categoryIndex}}" bindchange="onCategoryChange" bindcolumnchange="onCategoryColumnChange">
+        <view class="picker-value">{{selectedCategoryText || '请选择故障分类'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">问题描述</view>
+      <textarea placeholder="请详细描述问题" value="{{description}}" bindinput="onDescInput" maxlength="500" auto-height />
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">优先级</view>
+      <radio-group bindchange="onPriorityChange">
+        <label class="radio-item" wx:for="{{priorities}}" wx:key="value">
+          <radio value="{{item.value}}" checked="{{item.value === priority}}"/>{{item.label}}
+        </label>
+      </radio-group>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">现场照片</view>
+      <view class="upload-area">
+        <view wx:for="{{images}}" wx:key="index" class="image-item">
+          <image src="{{item}}" mode="aspectFill" />
+          <view class="remove-btn" bindtap="removeImage" data-index="{{index}}">×</view>
+        </view>
+        <view class="add-btn" bindtap="chooseImage" wx:if="{{images.length < 9}}">
+          <text class="add-icon">+</text>
+          <text class="add-text">添加图片</text>
+        </view>
+      </view>
+    </view>
+
+    <button class="btn-primary" bindtap="submitReport" loading="{{submitting}}">提交报修</button>
+  </view>
+</view>

@@ -1,0 +1,24 @@
+<view class="container">
+  <view class="filter-bar">
+    <view class="filter-item {{activeTab === '' ? 'active' : ''}}" bindtap="switchTab" data-tab="">全部</view>
+    <view class="filter-item {{activeTab === 'pending_dispatch' ? 'active' : ''}}" bindtap="switchTab" data-tab="pending_dispatch">待派单</view>
+    <view class="filter-item {{activeTab === 'in_progress' ? 'active' : ''}}" bindtap="switchTab" data-tab="in_progress">维修中</view>
+    <view class="filter-item {{activeTab === 'pending_acceptance' ? 'active' : ''}}" bindtap="switchTab" data-tab="pending_acceptance">待验收</view>
+    <view class="filter-item {{activeTab === 'completed' ? 'active' : ''}}" bindtap="switchTab" data-tab="completed">已完成</view>
+  </view>
+
+  <scroll-view scroll-y class="order-list" refresher-enabled bindrefresherrefresh="onRefresh" refresher-triggered="{{refreshing}}">
+    <view wx:if="{{orders.length === 0}}" class="empty">暂无工单</view>
+    <view wx:for="{{orders}}" wx:key="id" class="card order-card" bindtap="goDetail" data-id="{{item.id}}">
+      <view class="order-header">
+        <text class="order-no">{{item.workOrderNo}}</text>
+        <text class="status-tag status-{{item.status}}">{{statusLabel(item.status)}}</text>
+      </view>
+      <view class="order-desc">{{item.description}}</view>
+      <view class="order-footer">
+        <text class="order-time">{{item.createdAt}}</text>
+        <text class="order-arrow">></text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

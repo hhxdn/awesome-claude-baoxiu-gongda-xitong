@@ -1,0 +1,38 @@
+.header {
+  background: linear-gradient(135deg, #409eff, #337ecc);
+  color: #fff;
+  padding: 40rpx 30rpx;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+}
+.welcome { font-size: 36rpx; font-weight: bold; }
+.subtitle { font-size: 28rpx; margin-top: 8rpx; opacity: 0.8; }
+
+.quick-actions {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+}
+.action-btn {
+  flex: 1;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  text-align: center;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04);
+}
+.action-icon { font-size: 48rpx; }
+.action-text { font-size: 28rpx; color: #333; margin-top: 8rpx; }
+
+.card-title { font-size: 32rpx; font-weight: bold; margin-bottom: 16rpx; }
+.empty { text-align: center; color: #999; padding: 40rpx; }
+
+.order-item {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+.order-item:last-child { border-bottom: none; }
+.order-header { display: flex; justify-content: space-between; align-items: center; }
+.order-no { font-size: 28rpx; color: #333; }
+.order-desc { font-size: 26rpx; color: #666; margin-top: 8rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.order-time { font-size: 24rpx; color: #999; margin-top: 4rpx; }

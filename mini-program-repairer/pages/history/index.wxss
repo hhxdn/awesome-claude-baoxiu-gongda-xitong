@@ -1,0 +1,7 @@
+.empty { text-align: center; color: #999; padding: 100rpx 0; }
+.order-item { padding: 24rpx; }
+.order-header { display: flex; justify-content: space-between; }
+.order-no { font-size: 28rpx; font-weight: bold; }
+.order-desc { font-size: 26rpx; color: #666; margin-top: 8rpx; }
+.order-footer { margin-top: 8rpx; }
+.order-time { font-size: 24rpx; color: #999; }

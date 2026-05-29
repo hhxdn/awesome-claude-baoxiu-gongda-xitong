@@ -1,0 +1,26 @@
+<view class="container">
+  <view class="card">
+    <view class="card-title">更新维修进度</view>
+    <view class="detail-row"><text class="label">工单号</text><text class="value">{{detail.workOrderNo}}</text></view>
+
+    <view class="form-item">
+      <view class="form-label">进度说明</view>
+      <textarea placeholder="请描述当前维修进展" value="{{note}}" bindinput="onNoteInput" maxlength="300" auto-height />
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">现场照片</view>
+      <view class="upload-area">
+        <view wx:for="{{images}}" wx:key="index" class="image-item">
+          <image src="{{item}}" mode="aspectFill" />
+          <view class="remove-btn" bindtap="removeImage" data-index="{{index}}">×</view>
+        </view>
+        <view class="add-btn" bindtap="chooseImage" wx:if="{{images.length < 3}}">
+          <text class="add-icon">+</text>
+        </view>
+      </view>
+    </view>
+
+    <button class="btn-primary" bindtap="submitProgress">提交进度</button>
+  </view>
+</view>

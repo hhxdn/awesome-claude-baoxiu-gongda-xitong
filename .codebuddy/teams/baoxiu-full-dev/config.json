@@ -1,0 +1,18 @@
+{
+  "name": "baoxiu-full-dev",
+  "leadAgentId": "3c8c2f9b746940ccb983e9d64192029d",
+  "workspacePath": "/Users/ascendking/IdeaProjects/my_projects/awesome-claude-baoxiu-gongda-xitong",
+  "createdAt": "2026-05-29T01:06:36.335Z",
+  "options": {
+    "workspacePath": "/Users/ascendking/IdeaProjects/my_projects/awesome-claude-baoxiu-gongda-xitong",
+    "isAutoTeam": false
+  },
+  "members": [
+    {
+      "memberId": "team-lead@baoxiu-full-dev",
+      "name": "team-lead",
+      "role": "Team Lead - coordinates the team and interacts with the user"
+    }
+  ],
+  "isAutoTeam": false
+}
